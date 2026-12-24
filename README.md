@@ -1,7 +1,7 @@
 # Discord Quest Bypass
 
 > [!WARNING]
-> Status: HIGH RISK [BAN WITHIN 6 HOURS AFTER USING]
+> Status: `HIGH RISK` [BAN WITHIN 6 HOURS AFTER USING]
 
 - Updating.
 
