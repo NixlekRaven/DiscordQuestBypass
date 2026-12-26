@@ -11,12 +11,6 @@
 
 ---
 
-## Overview
-
-This repository previously documented a script intended to simulate progress on Discord Quests. That approach can misrepresent activity and may violate Discord's rules or result in account restrictions.
-
-**The runnable bypass script and instructions for using it have been removed from this README.** This page is now documentation-only and does not provide a method to fake quest progress or claim rewards without completing the required activities.
-
 ## Important notes
 
 - Complete quests through Discord's official supported features.
