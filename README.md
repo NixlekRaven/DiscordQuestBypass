@@ -9,6 +9,10 @@
   <img src="https://github-view-counter.vercel.app/api?username=DiscordQuestBypass-NixlekRaven&base=8433&label=PROJECT%20VIEWS&color=ffffff&labelColor=ffffff&bgColor=yellow&labelBgColor=yellow&iconColor=ffffff&iconSize=20&size=15&style=rounded&layout=split" alt="Project views" />
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/⚠%20STATUS-DOCUMENTATION%20ONLY-orange?style=for-the-badge&labelColor=9A5B00" alt="Status: Documentation only" />
+</p>
+
 ---
 
 ## Important notes
