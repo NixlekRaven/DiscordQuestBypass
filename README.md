@@ -76,7 +76,7 @@ A: No. Both of those actions may show a captcha, so automating them is not a goo
 ## Bypass Code
 
 <details>
-  <summary><strong>Why the executable code is not included</strong></summary>
+  <summary><strong>Click Here</strong></summary>
 
 ```
 (async function () {
