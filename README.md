@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="https://github-view-counter.vercel.app/api?username=DiscordQuestBypass-NixlekRaven&base=8433&label=project%20views&color=58a6ff" alt="Project views" />
+  <img src="https://github-view-counter.vercel.app/api?username=DiscordQuestBypass-NixlekRaven&base=8433&label=project%20views&color=ffffff&labelColor=ffffff&bgColor=yellow&iconColor=ffffff" alt="Project views" />
 </p>
 
 ---
