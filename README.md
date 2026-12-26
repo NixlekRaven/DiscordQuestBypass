@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/⚠%20STATUS-DOCUMENTATION%20ONLY-orange?style=for-the-badge&labelColor=9A5B00" alt="Status: Documentation only" />
+  <img src="https://img.shields.io/badge/⚠%20STATUS-:green_circle:%20SAFE-orange?style=for-the-badge&labelColor=9A5B00" alt="Status: Documentation only" />
 </p>
 
 ---
