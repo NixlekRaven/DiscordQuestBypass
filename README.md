@@ -1,229 +1,47 @@
 # Discord Quest Bypass
 
-> [!Live Status]
-> Status: `🟢SAFE`
+<p align="center">
+  <strong>Project documentation</strong><br />
+  A community project page documenting Discord Quest automation and its limitations.
+</p>
 
-- Updated 27-12-2026
+<p align="center">
+  <img src="https://github-view-counter.vercel.app/api?username=DiscordQuestBypass-NixlekRaven&base=8433&label=project%20views&color=58a6ff" alt="Project views" />
+</p>
 
-Here's how you can do every discord quest without doing anything, and it's completely safe.
+---
 
-⚠️Note⚠️
+## Overview
 
-This does not works in browser for quests which require you to play a game! Use the desktop app to complete those.
+This repository previously documented a script intended to simulate progress on Discord Quests. That approach can misrepresent activity and may violate Discord's rules or result in account restrictions.
 
-How to use this script:
+**The runnable bypass script and instructions for using it have been removed from this README.** This page is now documentation-only and does not provide a method to fake quest progress or claim rewards without completing the required activities.
 
-1. Accept a quest under the Quests tab
-2. Press Ctrl+Shift+I to open DevTools
-3. Go to the Console tab
-4. Find & paste the following code and hit enter:
-   Discord Quest Bypass.sln
-6. Follow the printed instructions depending on what type of quest you have
-If your quest says to "play" the game or watch a video, you can just wait and do nothing
-If your quest says to "stream" the game, join a vc with a friend or alt and stream any window
-7. Wait a bit for it to complete the quest
-8. You can now claim the reward!
-   
-You can track the progress by looking at the Quest progress: prints in the Console tab, or by looking at the progress bar in the quests tab.
+## Important notes
 
-```
-(async function () {
-    delete window.$;
-    const wpRequire = webpackChunkdiscord_app.push([[Symbol()], {}, r => r]);
-    webpackChunkdiscord_app.pop();
+- Complete quests through Discord's official supported features.
+- Do not paste unknown scripts into Discord's Developer Console.
+- Never share your Discord token, account credentials, or other private information with third-party tools.
+- Use third-party automation at your own risk and review the platform's current Terms and Community Guidelines.
 
-    const ApplicationStreamingStore = Object.values(wpRequire.c).find(x => x?.exports?.A?.__proto__?.getStreamerActiveStreamMetadata)?.exports?.A;
-    const RunningGameStore = Object.values(wpRequire.c).find(x => x?.exports?.Ay?.getRunningGames)?.exports?.Ay;
-    const QuestsStore = Object.values(wpRequire.c).find(x => x?.exports?.A?.__proto__?.getQuest)?.exports?.A;
-    const ChannelStore = Object.values(wpRequire.c).find(x => x?.exports?.A?.__proto__?.getAllThreadsForParent)?.exports?.A;
-    const GuildChannelStore = Object.values(wpRequire.c).find(x => x?.exports?.Ay?.getSFWDefaultChannel)?.exports?.Ay;
-    const FluxDispatcher = Object.values(wpRequire.c).find(x => x?.exports?.h?.__proto__?.flushWaitQueue)?.exports?.h;
-    const api = Object.values(wpRequire.c).find(x => x?.exports?.Bo?.get)?.exports?.Bo;
+## Project status
 
-    if (!QuestsStore || !api) {
-        console.log("%c[QuestEngine] Critical: Unable to hook Discord internals.", "color:red;font-weight:bold;");
-        return;
-    }
+<details>
+  <summary><strong>Why the executable code is not included</strong></summary>
 
-    const supportedTasks = ["WATCH_VIDEO", "PLAY_ON_DESKTOP", "STREAM_ON_DESKTOP", "PLAY_ACTIVITY", "WATCH_VIDEO_ON_MOBILE"];
-    const isApp = typeof DiscordNative !== "undefined";
+  The previous README contained code that interacted with Discord's internal client stores and quest endpoints to simulate gameplay, streaming, and video progress. Publishing step-by-step instructions or a ready-to-copy script for that behavior could facilitate deceptive quest completion.
 
-    const quests = [...QuestsStore.quests.values()].filter(q => {
-        const status = q.userStatus;
-        const config = q.config;
-        const taskConfig = config.taskConfig ?? config.taskConfigV2;
-        return status?.enrolledAt
-            && !status?.completedAt
-            && new Date(config.expiresAt).getTime() > Date.now()
-            && supportedTasks.find(t => Object.keys(taskConfig?.tasks ?? {}).includes(t));
-    });
+  For that reason, this repository README does not include the runnable bypass or instructions for executing it.
+</details>
 
-    if (quests.length === 0) {
-        console.log("%c[QuestEngine] No uncompleted quests found.", "color:#5865F2;font-weight:bold;");
-        return;
-    }
+## Credits
 
-    console.log(`%c[QuestEngine] Found ${quests.length} quest(s). Starting...`, "color:#5865F2;font-weight:bold;");
+**Developed by NIXLEK**
 
-    function doJob() {
-        const quest = quests.pop();
-        if (!quest) return;
+- GitHub: [@NixlekRaven](https://github.com/NixlekRaven)
 
-        const pid = Math.floor(Math.random() * 30000) + 1000;
-        const questName = quest.config.messages?.questName ?? quest.config.name ?? quest.id;
-        const taskConfig = quest.config.taskConfig ?? quest.config.taskConfigV2;
-        const taskName = supportedTasks.find(t => taskConfig.tasks[t] != null);
-        const taskData = taskConfig.tasks[taskName];
-        const applicationId = quest.config.application?.id ?? taskData?.applications?.[0]?.id;
-        const secondsNeeded = taskData.target;
-        let secondsDone = quest.userStatus?.progress?.[taskName]?.value ?? 0;
+---
 
-        console.log(`%c[QuestEngine] Quest: "${questName}" | Task: ${taskName} | AppID: ${applicationId}`, "color:#5865F2;font-weight:bold;");
-
-        if (taskName === "WATCH_VIDEO" || taskName === "WATCH_VIDEO_ON_MOBILE") {
-            const speed = 7;
-            let completed = false;
-
-            (async () => {
-                while (true) {
-                    const remaining = Math.min(speed, secondsNeeded - secondsDone);
-                    await new Promise(r => setTimeout(r, remaining * 1000));
-
-                    const timestamp = secondsDone + speed;
-                    const res = await api.post({
-                        url: `/quests/${quest.id}/video-progress`,
-                        body: { timestamp: Math.min(secondsNeeded, timestamp + Math.random()) }
-                    });
-                    completed = res.body.completed_at != null;
-                    secondsDone = Math.min(secondsNeeded, timestamp);
-                    console.log(`[QuestEngine] Video progress: ${Math.floor(secondsDone)}/${secondsNeeded}`);
-
-                    if (timestamp >= secondsNeeded) break;
-                }
-                if (!completed) {
-                    await api.post({ url: `/quests/${quest.id}/video-progress`, body: { timestamp: secondsNeeded } });
-                }
-                console.log("%c[QuestEngine] Quest completed!", "color:lime;font-weight:bold;");
-                doJob();
-            })();
-
-            console.log(`[QuestEngine] Spoofing video for "${questName}".`);
-
-        } else if (taskName === "PLAY_ON_DESKTOP") {
-            if (!isApp) {
-                console.log("[QuestEngine] PLAY_ON_DESKTOP requires the Discord desktop app.");
-                return;
-            }
-
-            api.get({ url: `/applications/public?application_ids=${applicationId}` }).then(res => {
-                const appData = res.body[0];
-                const exeName = appData.executables?.find(x => x.os === "win32")?.name?.replace(">", "")
-                    ?? appData.name.replace(/[\/\\:*?"<>|]/g, "");
-
-                const fakeGame = {
-                    cmdLine: `C:\\Program Files\\${appData.name}\\${exeName}`,
-                    exeName: exeName,
-                    exePath: `c:/program files/${appData.name.toLowerCase()}/${exeName}`,
-                    hidden: false,
-                    isLauncher: false,
-                    id: applicationId,
-                    name: appData.name,
-                    pid: pid,
-                    pidPath: [pid],
-                    processName: appData.name,
-                    start: Date.now(),
-                };
-
-                const realGames = RunningGameStore.getRunningGames();
-                const realGetRunningGames = RunningGameStore.getRunningGames;
-                const realGetGameForPID = RunningGameStore.getGameForPID;
-
-                RunningGameStore.getRunningGames = () => [fakeGame];
-                RunningGameStore.getGameForPID = (p) => [fakeGame].find(x => x.pid === p);
-                FluxDispatcher.dispatch({ type: "RUNNING_GAMES_CHANGE", removed: realGames, added: [fakeGame], games: [fakeGame] });
-
-                const fn = data => {
-                    const progress = quest.config.configVersion === 1
-                        ? data.userStatus.streamProgressSeconds
-                        : Math.floor(data.userStatus.progress.PLAY_ON_DESKTOP.value);
-                    console.log(`[QuestEngine] Progress: ${progress}/${secondsNeeded}`);
-
-                    if (progress >= secondsNeeded) {
-                        console.log("%c[QuestEngine] Quest completed!", "color:lime;font-weight:bold;");
-                        RunningGameStore.getRunningGames = realGetRunningGames;
-                        RunningGameStore.getGameForPID = realGetGameForPID;
-                        FluxDispatcher.dispatch({ type: "RUNNING_GAMES_CHANGE", removed: [fakeGame], added: [], games: [] });
-                        FluxDispatcher.unsubscribe("QUESTS_SEND_HEARTBEAT_SUCCESS", fn);
-                        doJob();
-                    }
-                };
-                FluxDispatcher.subscribe("QUESTS_SEND_HEARTBEAT_SUCCESS", fn);
-
-                console.log(`[QuestEngine] Spoofed game to "${appData.name}". Wait ~${Math.ceil((secondsNeeded - secondsDone) / 60)} min.`);
-            });
-
-        } else if (taskName === "STREAM_ON_DESKTOP") {
-            if (!isApp) {
-                console.log("[QuestEngine] STREAM_ON_DESKTOP requires the Discord desktop app.");
-                return;
-            }
-
-            const realFunc = ApplicationStreamingStore.getStreamerActiveStreamMetadata;
-            ApplicationStreamingStore.getStreamerActiveStreamMetadata = () => ({
-                id: applicationId,
-                pid,
-                sourceName: null
-            });
-
-            const fn = data => {
-                const progress = quest.config.configVersion === 1
-                    ? data.userStatus.streamProgressSeconds
-                    : Math.floor(data.userStatus.progress.STREAM_ON_DESKTOP.value);
-                console.log(`[QuestEngine] Progress: ${progress}/${secondsNeeded}`);
-
-                if (progress >= secondsNeeded) {
-                    console.log("%c[QuestEngine] Quest completed!", "color:lime;font-weight:bold;");
-                    ApplicationStreamingStore.getStreamerActiveStreamMetadata = realFunc;
-                    FluxDispatcher.unsubscribe("QUESTS_SEND_HEARTBEAT_SUCCESS", fn);
-                    doJob();
-                }
-            };
-            FluxDispatcher.subscribe("QUESTS_SEND_HEARTBEAT_SUCCESS", fn);
-
-            console.log(`[QuestEngine] Spoofed stream. Stream any window in VC for ~${Math.ceil((secondsNeeded - secondsDone) / 60)} min.`);
-            console.log("[QuestEngine] Need at least 1 other person in the VC!");
-
-        } else if (taskName === "PLAY_ACTIVITY") {
-            const channelId = ChannelStore.getSortedPrivateChannels()[0]?.id
-                ?? Object.values(GuildChannelStore.getAllGuilds()).find(x => x?.VOCAL?.length > 0)?.VOCAL[0]?.channel?.id;
-
-            if (!channelId) {
-                console.log("[QuestEngine] PLAY_ACTIVITY: No voice channel found.");
-                return;
-            }
-
-            const streamKey = `call:${channelId}:1`;
-
-            (async () => {
-                console.log(`[QuestEngine] Starting PLAY_ACTIVITY heartbeat loop for "${questName}"...`);
-                while (true) {
-                    const res = await api.post({ url: `/quests/${quest.id}/heartbeat`, body: { stream_key: streamKey, terminal: false } });
-                    const progress = res.body.progress.PLAY_ACTIVITY.value;
-                    console.log(`[QuestEngine] Progress: ${progress}/${secondsNeeded}`);
-
-                    await new Promise(r => setTimeout(r, 20 * 1000));
-
-                    if (progress >= secondsNeeded) {
-                        await api.post({ url: `/quests/${quest.id}/heartbeat`, body: { stream_key: streamKey, terminal: true } });
-                        break;
-                    }
-                }
-                console.log("%c[QuestEngine] Quest completed!", "color:lime;font-weight:bold;");
-                doJob();
-            })();
-        }
-    }
-
-    doJob();
-})();
-```
+<p align="center">
+  <sub>Maintained by NIXLEK · Documentation page</sub>
+</p>
