@@ -1,11 +1,13 @@
 # Discord Quest Bypass
 
 <p align="center">
-  <strong>Project documentation</strong><br />
+  
+  <strong>Tested Platforms</strong><br />
+  
   <img src="https://img.shields.io/badge/Windows-Supported-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
   <img src="https://img.shields.io/badge/macOS-Supported-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS" />
   <img src="https://img.shields.io/badge/Application%20Platform-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Application platform: Discord" /><br />
-  A community project page documenting Discord Quest automation and its limitations.
+
 </p>
 
 <p align="center">
