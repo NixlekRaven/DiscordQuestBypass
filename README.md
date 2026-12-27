@@ -3,8 +3,8 @@
 <p align="center">
   <strong>Tested Platforms</strong><br />
   <img src="https://img.shields.io/badge/Platform-Windows 10,11-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
-  <img src="https://img.shields.io/badge/macOS-Supported-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS" />
-  <img src="https://img.shields.io/badge/Application%20Platform-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Application platform: Discord" /><br />
+  <img src="https://img.shields.io/badge/Platform-macOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS" />
+  <img src="https://img.shields.io/badge/Wroking Only%20-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Application platform: Discord" /><br />
 </p>
 
 <p align="center">
